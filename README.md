@@ -28,6 +28,10 @@ random-test.json
 - Uses Unicode branches: `├──`, `└──`, and `│`.
 - Adds ANSI colors without dependencies.
 - Enables UTF-8 console output on Windows so the tree characters render correctly.
+- Optional ASCII fallback for older terminals.
+- Optional boxed header, stats section, and battle footer.
+- Depth limiting for large or deeply nested JSON files.
+- Respects `NO_COLOR` and supports `--no-color`.
 - Handles file I/O errors and JSON parse errors clearly.
 - Uses allocator-managed memory and releases parsed JSON/input buffers.
 - Includes a Windows launcher script: `json-tree.cmd`.
@@ -76,6 +80,38 @@ Or use the Windows launcher, which builds the executable if needed:
 json-tree.cmd random-test.json
 ```
 
+## Options
+
+```text
+--help, -h          Show help
+--no-color          Disable ANSI colors
+--ascii             Use ASCII branches instead of Unicode
+--box               Show a terminal-style header panel
+--stats             Show node/type counts
+--footer            Show the battle footer
+--battle            Enable --box --stats --footer
+--max-depth N       Stop rendering children after depth N
+```
+
+Examples:
+
+```cmd
+json-tree.exe --battle random-test.json
+json-tree.exe --ascii --no-color random-test.json
+json-tree.exe --max-depth 2 random-test.json
+```
+
+Battle mode adds a compact terminal UI:
+
+```text
+╔══════════════════════════════════════════════════════════════════╗
+║ Zig JSON Tree Parser                                            ║
+║ File: random-test.json                                          ║
+╠══════════════════════════════════════════════════════════════════╣
+║ Nodes: 40 | Objects: 6 | Arrays: 6 | Max depth: 4               ║
+╚══════════════════════════════════════════════════════════════════╝
+```
+
 ## Test File
 
 The repo includes `random-test.json`, a varied JSON fixture containing:
@@ -110,14 +146,12 @@ Input files are capped at 64 MiB by default to avoid runaway memory use.
 
 ## Planned Features
 
-- `--help`
-- `--no-color`
-- `--ascii`
-- `--max-depth N`
 - `--max-array-items N`
-- `--stats`
 - stdin support
-- optional footer:
+- `--find text`
+- `--paths`
+- `--only path`
+- optional interactive TUI mode
 
 ```text
 SHIPPED BEFORE INSTALLATION
