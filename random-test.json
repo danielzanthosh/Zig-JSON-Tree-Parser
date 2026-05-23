@@ -1,0 +1,38 @@
+{
+  "project": "zig-json-tree",
+  "version": 1,
+  "active": true,
+  "owner": {
+    "name": "Daniel",
+    "team": "hackclub-kerala",
+    "timezone": "Asia/Calcutta"
+  },
+  "metrics": {
+    "builds": 17,
+    "successRate": 94.5,
+    "lastRun": null
+  },
+  "tags": ["cli", "zig", "json", "tree"],
+  "files": [
+    {
+      "path": "main.zig",
+      "sizeBytes": 4089,
+      "checks": ["compile", "parse", "render"]
+    },
+    {
+      "path": "json-tree.cmd",
+      "sizeBytes": 733,
+      "checks": []
+    }
+  ],
+  "events": [
+    null,
+    "started",
+    42,
+    {
+      "type": "debug",
+      "passed": true,
+      "notes": ["nested", "mixed", "valid"]
+    }
+  ]
+}

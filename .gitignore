@@ -1,0 +1,11 @@
+.zig-cache/
+.zig-global-cache/
+doc/
+
+*.exe
+*.pdb
+*.obj
+*.lib
+
+zig.exe
+lib/
